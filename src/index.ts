@@ -178,4 +178,6 @@ const run = async (): Promise<void> => {
   }
 };
 
-void run();
+run().catch((error: unknown): void => {
+  setFailed(getErrorMessage(error));
+});
