@@ -16,7 +16,7 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@kibalabs/build": "0.14.2-next.27",
+    "@kibalabs/build": "0.15.2",
     "@types/node": "^24.0.0",
     "vitest": "^5.0.3"
   }
