@@ -127,7 +127,7 @@ const runChecks = async (): Promise<void> => {
   saveState(CONTAINER_NAMES_STATE, JSON.stringify(containerNames));
   logInfo(`Running ${definitions.length} checks in ${image}: ${definitions.map((definition: ICheckDefinition): string => definition.name).join(', ')}`);
   const results = await Promise.all(definitions.map(async (definition: ICheckDefinition, index: number): Promise<ICheckResult> => {
-    const result = await runCheck(containerNames[index], definition, image, workingDirectory, pathPrefix, tempDirectory);
+    const result = await runCheck(containerNames[index]!, definition, image, workingDirectory, pathPrefix, tempDirectory);
     logInfo(`${result.isSuccess ? 'Passed' : 'Failed'}: ${definition.name} in ${result.durationSeconds}s`);
     const checkRunId = checkRunIds.get(definition.name);
     if (checkRunId) {
